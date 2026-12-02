@@ -23,8 +23,11 @@ The work kept growing. We worked on the [Research, Review, Rebuild](https://mart
 
 <iframe width="100%" height="405" src="https://www.youtube.com/embed/nV0bfPd9chw" title="AI assisted legacy modernisation : From UX to code — XConf India 2025" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-Along the way, we rebuilt and [released the clinical module](https://talk.openmrs.org/t/announcement-bahmni-lite-v2-0-release/49607) on a modern React UI, predominantly on FHIR. Most of our bets paid off, and we kept learning and sharing with the community as we could. This is a journey I am immensely proud of and would never trade for anything else.
+Along the way, we rebuilt and [released the clinical module](https://talk.openmrs.org/t/announcement-bahmni-lite-v2-0-release/49607) on a modern React UI, predominantly on FHIR. Most of our bets paid off, and we kept learning and sharing with the community as we could. Bahmni has and continues to provide value to the lives of millions of people across the world, in ways that, as a speck in a mote of dust suspended in a sunbeam, I can never imagine. This is a journey I am immensely proud of and would never trade for anything else.
 
 ## Epilogue
 
 Like all great things, my journey with Bahmni comes to an end. For a long time now, I have been questioning my "worth" on the team. Many new folks have joined and made a huge impact on the project, and somewhere along the way I started feeling a little unsure of my place here, a little restless. I wanted to step out and "see the world," for I felt there were now enough hands on deck to do much more than I ever could alone. I still love being associated with the project in whatever ways I can, but I also want to work on new projects, try new tech stacks, meet new people, and grow my skillset. That feeling of being on borrowed time still haunts me, but I like to believe that I have made the most of the time I was given.
+
+![Faking a tear, on request](./images/memento.png)
+*I was asked to fake cry so that I look less happy about leaving the team*
