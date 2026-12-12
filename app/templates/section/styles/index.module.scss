@@ -1,35 +1,26 @@
 @use "~/styles/variables" as *;
 
 .section {
-    margin-top: 5rem;
-    padding-bottom: 5rem;
-    width: calc(100vw - 63rem);
-    @media (max-width: $breakpoint-mobile) {
-        left: 0;
-        width: stretch;
-        margin-inline: 2rem;
-        margin-top: unset;
-        padding-bottom: 5rem;
-    }
+    padding-bottom: 2rem;
+    width: 100%;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
     gap: 1rem 2rem;
+    justify-items: center;
     @media (max-width: $breakpoint-mobile) {
         margin-inline: -2rem;
         grid-template-columns: 1fr 1fr;
         gap: unset;
+        justify-items: unset;
     }
 }
 
 .title {
     font-size: xx-large;
     margin-bottom: 0.5rem;
-    @media (max-width: $breakpoint-mobile) {
-        margin-top: 1rem;
-    }
 }
 
 .subtitle {
@@ -38,4 +29,3 @@
     margin-bottom: 2rem;
     margin-top: 0;
 }
-

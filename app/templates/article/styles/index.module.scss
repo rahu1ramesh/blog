@@ -1,16 +1,13 @@
 @use "~/styles/variables" as *;
 
 .article {
-    width: calc(100vw - 63rem);
+    width: 100%;
     padding-bottom: 4rem;
     a {
         color: $color-accent-text;
     }
 
     @media (max-width: $breakpoint-mobile) {
-        left: 0;
-        width: stretch;
-        margin-inline: 2rem;
         padding-bottom: 5rem;
     }
 
@@ -61,11 +58,8 @@
 
 .title {
     font-size: xx-large;
-    margin-top: 5rem;
+    margin-top: 1rem;
     margin-bottom: 0.5rem;
-    @media (max-width: $breakpoint-mobile) {
-        margin-top: 1rem;
-    }
 }
 
 .subtitle {

@@ -1,14 +1,8 @@
 @use "~/styles/variables" as *;
 
 .list {
-    width: calc(100vw - 63rem);
-    margin-top: 5rem;
-    @media (max-width: $breakpoint-mobile) {
-        width: stretch;
-        margin-inline: 2rem;
-        margin-top: unset;
-        padding-bottom: 5rem;
-    }
+    width: 100%;
+    padding-bottom: 2rem;
 }
 
 .item {
@@ -20,7 +14,8 @@
     text-decoration: none;
     color: inherit;
 
-    &:hover .title {
+    &:hover .itemTitle {
+        color: $color-accent-text;
         text-decoration: underline;
     }
 }
@@ -29,9 +24,6 @@
 .title {
     font-size: xx-large;
     margin-bottom: 0.5rem;
-    @media (max-width: $breakpoint-mobile) {
-        margin-top: 1rem;
-    }
 }
 
 .title::first-letter {
@@ -42,6 +34,7 @@
     font-weight: 600;
     font-size: 1rem;
     color: #111;
+    transition: color 200ms ease;
 }
 
 .date {

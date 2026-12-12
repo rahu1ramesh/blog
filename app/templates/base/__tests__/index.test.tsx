@@ -13,6 +13,18 @@ describe('Base', () => {
     expect(screen.getByTestId('footer-area-test-id')).toBeInTheDocument();
   });
 
+  it('should not render the progress area by default', () => {
+    render(<MemoryRouter><Base body={<div />} /></MemoryRouter>);
+    expect(screen.queryByTestId('progress-area-test-id')).not.toBeInTheDocument();
+  });
+
+  it('should render the walker in the progress area when progress is set', () => {
+    render(<MemoryRouter><Base body={<div />} progress /></MemoryRouter>);
+    const area = screen.getByTestId('progress-area-test-id');
+    expect(area).toBeInTheDocument();
+    expect(area).toContainElement(screen.getByTestId('js-walker-test-id'));
+  });
+
   it('should render the body prop in the right section', () => {
     render(<MemoryRouter><Base body={<p data-testid="body-content">hello world</p>} /></MemoryRouter>);
     expect(screen.getByTestId('body-content')).toBeInTheDocument();

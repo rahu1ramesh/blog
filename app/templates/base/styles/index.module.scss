@@ -4,68 +4,56 @@
     display: flex;
     flex-direction: column;
     position: relative;
-    margin-inline: 25rem;
-    @media (max-width: $breakpoint-mobile) {
-        margin-inline: 0;
-        overflow-y: hidden;
-    }
+    min-height: 100vh;
 }
 
 .content {
-    display: grid;
-    grid-template-columns: 10fr 40fr;
-    justify-content: space-between;
-    margin-bottom: 10rem;
+    width: 100%;
+    max-width: 54rem;
+    box-sizing: border-box;
+    margin-inline: auto;
+    padding-inline: 2rem;
+    padding-top: 5rem;
+    padding-bottom: 6rem;
 
-    @media (max-width: $breakpoint-mobile) {
-        display: block;
-    }
-
-    [id="left-section"]{
+    [id="left-section"] {
         position: fixed;
-        background-color: white;
-        padding-top: 3rem;
-        height: 60vh;
-        width: 12rem;
-        z-index: 9999;
-        @media (max-width: $breakpoint-mobile) {
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 4rem;
-            padding-top: 0;
-        }
-    }
-    [id="right-section"]{
-        position: fixed;
-        display: block;
         top: 0;
-        right: 0;
-        padding-right: 25rem;
-        padding-left: 38rem;
-        max-width: 100vw;
-        height: 94vh;
-        scroll-behavior: smooth;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        overflow-y: auto;
-        @media (max-width: $breakpoint-mobile) {
-            width: 100vw;
-            height: calc(100vh - 8rem);
-            padding: 0;
-            top: 4rem;
-        }
+        left: 0;
+        width: 100%;
+        height: 4rem;
+        background-color: white;
+        z-index: 9999;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
+
+    [id="header-area"] {
+        width: 100%;
+        max-width: 100%;
+        margin-inline: auto;
+    }
+
+    [id="right-section"] {
+        min-width: 0;
+    }
+}
+
+.bottomBar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.progressArea {
+    position: relative;
+    width: 100%;
 }
 
 .footer {
     background-color: $color-accent;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100vw;
-
-    @media (max-width: $breakpoint-mobile) {
-        width: 100%;
-    }
+    width: 100%;
 }

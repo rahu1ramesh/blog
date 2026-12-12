@@ -1,5 +1,18 @@
+html {
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
 body {
+    margin: 0;
     font-family: "Courier Prime", monospace;
     color: #111;
     background-color: white;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.2;
 }

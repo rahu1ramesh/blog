@@ -1,0 +1,41 @@
+/* 6-frame run cycle sheet (1344x141) shown at 612x64px: 102px per frame */
+.walker {
+    position: absolute;
+    bottom: -5px;
+    left: clamp(0rem, calc(var(--move, 0%) - 3.1875rem), calc(100% - 6.375rem));
+    display: block;
+    width: 6.375rem;
+    height: 4rem;
+    background-image: url("../../../assets/tiger.png");
+    background-repeat: no-repeat;
+    background-size: 612px 64px;
+    opacity: 0;
+    z-index: 1;
+    animation: walk-cycle 1s steps(6) infinite;
+    animation-play-state: paused;
+    pointer-events: none;
+}
+
+/* Visually hidden but available to assistive tech */
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@keyframes walk-cycle {
+    from {
+        background-position-x: 0;
+    }
+
+    to {
+        background-position-x: -612px;
+    }
+}

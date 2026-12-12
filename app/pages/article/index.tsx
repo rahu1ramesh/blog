@@ -33,6 +33,7 @@ export default function Article() {
 
   return (
     <Base
+      progress
       body={
         <ArticleTemplate
           title={article.frontmatter.title}
