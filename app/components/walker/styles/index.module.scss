@@ -16,7 +16,7 @@
 }
 
 .walker.returning {
-    background-image: url("../../../assets/tiger-returning.png");
+    transform: scaleX(-1);
 }
 
 .srOnly {
