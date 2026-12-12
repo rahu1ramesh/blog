@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { vi } from 'vitest';
 import Walker from '..';
+import styles from '../styles/index.module.scss';
 
 const setScrollState = (scrollHeight: number, innerHeight: number, scrollY: number) => {
   Object.defineProperty(document.documentElement, 'scrollHeight', { value: scrollHeight, configurable: true });
@@ -56,6 +57,26 @@ describe('Walker', () => {
     expect(walker.style.animationPlayState).toBe('running');
     vi.advanceTimersByTime(250);
     expect(walker.style.animationPlayState).toBe('paused');
+  });
+
+  it('should show the returning sprite when scrolling up', () => {
+    setScrollState(2000, 1000, 800);
+    render(<Walker />);
+    setScrollState(2000, 1000, 300);
+    fireEvent.scroll(window);
+    const walker = screen.getByTestId('js-walker-test-id');
+    expect(walker.classList.contains(styles.returning)).toBe(true);
+  });
+
+  it('should switch back to the normal sprite when scrolling down after scrolling up', () => {
+    setScrollState(2000, 1000, 800);
+    render(<Walker />);
+    setScrollState(2000, 1000, 300);
+    fireEvent.scroll(window);
+    setScrollState(2000, 1000, 900);
+    fireEvent.scroll(window);
+    const walker = screen.getByTestId('js-walker-test-id');
+    expect(walker.classList.contains(styles.returning)).toBe(false);
   });
 
   it('should expose the scroll percent as an accessible progress value', () => {

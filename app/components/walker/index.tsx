@@ -9,6 +9,7 @@ const Walker = () => {
 
   useEffect(() => {
     let idleTimer: ReturnType<typeof setTimeout> | undefined;
+    let lastScrollY = window.scrollY;
 
     const update = () => {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -21,6 +22,9 @@ const Walker = () => {
     };
 
     const onScroll = () => {
+      const scrollY = window.scrollY;
+      walkerRef.current?.classList.toggle(styles.returning, scrollY < lastScrollY);
+      lastScrollY = scrollY;
       walkerRef.current?.style.setProperty("animation-play-state", "running");
       clearTimeout(idleTimer);
       idleTimer = setTimeout(() => {
