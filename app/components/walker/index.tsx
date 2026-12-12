@@ -21,10 +21,10 @@ const Walker = () => {
     };
 
     const onScroll = () => {
-      if (walkerRef.current) walkerRef.current.style.animationPlayState = "running";
+      walkerRef.current?.style.setProperty("animation-play-state", "running");
       clearTimeout(idleTimer);
       idleTimer = setTimeout(() => {
-        if (walkerRef.current) walkerRef.current.style.animationPlayState = "paused";
+        walkerRef.current?.style.setProperty("animation-play-state", "paused");
       }, SCROLL_IDLE_MS);
       update();
     };
