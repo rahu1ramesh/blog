@@ -7,6 +7,63 @@
         color: $color-accent-text;
     }
 
+    blockquote {
+        --shadow-offset: 10px;
+        --shadow-offset-y: 14px;
+
+        background-color: rgba($color-accent, 0.04);
+        border-radius: 15px;
+        box-shadow: var(--shadow-offset) var(--shadow-offset-y) $color-accent;
+        box-sizing: border-box;
+        margin: 2rem auto 3rem;
+        padding: 32px;
+        width: calc(100% - 2 * var(--shadow-offset));
+
+        &::before {
+            content: "“";
+            color: $color-accent;
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        p {
+            font-size: clamp(1.05rem, 0.95rem + 1vw, 1.2rem);
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        p:has(> strong:only-child) {
+            border-top: 1px solid rgba($color-accent, 0.35);
+            color: $color-accent-text;
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 1rem 0 0;
+            padding-top: 0.75rem;
+        }
+
+        p:has(> em:only-child) {
+            color: #666;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            margin: 0.25rem 0 0;
+            text-transform: uppercase;
+        }
+
+        p:has(> em:only-child) em {
+            font-style: normal;
+        }
+
+        @media (max-width: $breakpoint-mobile) {
+            --shadow-offset: 6px;
+            --shadow-offset-y: 8px;
+
+            padding: 20px;
+        }
+    }
+
     @media (max-width: $breakpoint-mobile) {
         padding-bottom: 5rem;
     }
